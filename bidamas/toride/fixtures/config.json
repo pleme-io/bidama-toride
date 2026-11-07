@@ -1,0 +1,19 @@
+{
+  "platform": "nixos",
+  "dry_run": false,
+  "sites": [
+    {"name": "Alfa", "cidr": "192.168.50.0/24", "gateway_mac": "02:00:5e:50:00:01"},
+    {"name": "bristol", "cidr": "192.168.50.0/24", "gateway": "192.168.50.1", "gateway_mac": "02:00:5e:b0:00:01"},
+    {"name": "Bravo", "cidr": "192.168.60.0/24", "gateway": "192.168.60.1", "gateway_mac": "2:0:5E:60:0:1"},
+    {"name": "a location", "cidr": "192.168.70.0/24"}
+  ],
+  "nodes": [
+    {"name": "plo", "site": "Alfa", "lan": "192.168.50.3", "tailnet": "a tailnet address", "domains": ["plo.pleme.internal", "plo"]},
+    {"name": "zek", "site": "Alfa", "lan": "192.168.50.20", "tailnet": "a tailnet address", "domains": ["zek.pleme.internal"]}
+  ],
+  "services": [
+    {"domains": ["hue.Alfa.pleme.internal"], "site": "Alfa", "ip": "192.168.50.183", "subnet_routed": true},
+    {"domains": ["cid.Bravo.pleme.internal"], "site": "Bravo", "ip": "192.168.60.138", "subnet_routed": true},
+    {"domains": ["printer.a location.pleme.internal"], "site": "a location", "ip": "192.168.70.50"}
+  ]
+}
