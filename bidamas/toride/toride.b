@@ -1910,8 +1910,10 @@ test "converge writes and reloads only when the text changes, a dry run only say
     converge(assoc(cfg, :reload, ["/no/such/reload"]), away, io),
     :result
   ) == "reload-failed"
-  assert contains?(read_file(cfg[:dnsmasq_conf]), "address=/plo/198.51.100.11") ==
-    true
+  assert contains?(
+    read_file(cfg[:dnsmasq_conf]),
+    "address=/plo/198.51.100.11"
+  ) == true
   assert get(
     converge(assoc(cfg, :dnsmasq_conf, "/dev/null/toride.conf"), run, io),
     :result
@@ -1933,8 +1935,10 @@ test "run: observe, converge and record; the streak survives between runs, and t
   third = run(cfg, io)
   assert third[:gateway] == "down"
   assert third[:result] == "written"
-  assert contains?(read_file(cfg[:dnsmasq_conf]), "address=/plo/198.51.100.11") ==
-    true
+  assert contains?(
+    read_file(cfg[:dnsmasq_conf]),
+    "address=/plo/198.51.100.11"
+  ) == true
   assert read_prior(cfg[:state_path])[:runs] == 3
   assert loud?("a", "b", 1, 30) == true
   assert loud?("a", "a", 30, 30) == true
