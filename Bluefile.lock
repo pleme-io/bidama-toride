@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "bluefile_b3": "b3:c05e2ab586fd7f9f90e36135f67cef39dcc949cb7961eba0c9ce4a4c5b0c9120",
+  "bluefile_b3": "b3:a929d131ed2006171e2478667b0c1fa8f075c42013e942252d7355a12c50ecf5",
   "manifest": {
     "schema": 1,
     "name": "bidama-toride",
@@ -19,7 +19,8 @@
         "inputs": [
           "bidamas",
           "heni"
-        ]
+        ],
+        "stage": "ci"
       }
     },
     "apps": {},
